@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import {
@@ -14,9 +14,10 @@ import {
 import { profile } from "@/content/profile";
 import "../globals.css";
 
-const inter = Inter({
+const inter = Poppins({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -57,7 +58,9 @@ export async function generateMetadata({
     alternates: {
       canonical: localeUrl(lang),
       languages: {
-        ...Object.fromEntries(locales.map((l) => [localeTags[l], localeUrl(l)])),
+        ...Object.fromEntries(
+          locales.map((l) => [localeTags[l], localeUrl(l)]),
+        ),
         "x-default": localeUrl("en"),
       },
     },
@@ -80,7 +83,12 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
     formatDetection: { telephone: false },
   };
@@ -100,7 +108,12 @@ export default async function RootLayout({
       className={`${inter.variable} ${plexArabic.variable} antialiased`}
     >
       <body className="min-h-dvh font-sans">
-        <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href="/llms.txt"
+          title="llms.txt"
+        />
         {children}
       </body>
     </html>
