@@ -11,7 +11,7 @@ npm run dev                  # http://localhost:3000 redirects to /en or /ar
 npm run build && npm start
 ```
 
-`NEXT_PUBLIC_SITE_URL` must be set in production. Canonical URLs, hreflang, the sitemap, robots.txt, Open Graph and JSON-LD all use it.
+`The site defaults to `https://sysmin.online`; override `NEXT_PUBLIC_SITE_URL` for previews. Canonical URLs, hreflang, the sitemap, robots.txt, Open Graph and JSON-LD all use it.
 
 ## Where things live
 

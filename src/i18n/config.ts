@@ -32,7 +32,7 @@ export const hasLocale = (value: string): value is Locale =>
  * the sitemap, robots.txt, Open Graph and JSON-LD.
  */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://sysmin.online"
 ).replace(/\/$/, "");
 
 export const localeUrl = (locale: Locale) => `${siteUrl}/${locale}`;
